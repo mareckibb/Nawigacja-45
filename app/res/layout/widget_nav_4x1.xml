@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:gravity="center_vertical"
+    android:orientation="horizontal" android:padding="8dp">
+    <ImageView android:id="@+id/w_icon" android:layout_width="42dp" android:layout_height="42dp"
+        android:src="@drawable/ic_launcher_foreground" />
+    <TextView android:id="@+id/w_temp" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginLeft="6dp"
+        android:text="—°C" android:textColor="#F0EBDB"
+        android:textSize="22sp" android:textStyle="bold" />
+    <TextView android:id="@+id/w_nav" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_marginLeft="10dp" android:layout_marginRight="5dp" android:layout_weight="1"
+        android:background="@drawable/widget_tile_sel" android:gravity="center"
+        android:text="🧭 Nawigacja" android:textColor="#F0EBDB"
+        android:textSize="15sp" android:textStyle="bold" />
+    <TextView android:id="@+id/w_ruhavik" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_marginLeft="5dp" android:layout_weight="1"
+        android:background="@drawable/widget_tile_sel" android:gravity="center"
+        android:text="📍 RUHAVIK" android:textColor="#F0EBDB"
+        android:textSize="15sp"
+        android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="11sp" android:autoSizeMaxTextSize="15sp" android:autoSizeStepGranularity="1sp" android:textStyle="bold" />
+</LinearLayout>

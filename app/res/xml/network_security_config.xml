@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tylko HTTPS, bez ruchu jawnego. Program laczy sie wylacznie
+     z zrodlami map, routera, pogody i znakow (biala lista hostow
+     jest tez w kodzie mostka sieciowego). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

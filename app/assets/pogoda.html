@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Mareckiego — Pogoda</title>
+<style>
+  /* skorki aplikacji: zmienne kolorow, body.skin-N jak style widgetow */
+  :root { --alpha:1; --bg:#11130e;--card:#1b1e16;--active:#332a18;--accent:#e8a33d;--border:#5c5236;--border2:#3d3a2c;--text:#f0ebdb;--dim:#a8a794;--on-accent:#11130e;--bg-rgb:17,19,14;--card-rgb:27,30,22;--accent-rgb:232,163,61;--accent-light:#ffd27a;--active-rgb:51,42,24;--sect:#c98f4e; }
+  body.skin-1 { --bg:#554b38;--card:#77694e;--active:#96835c;--accent:#ffe9b8;--border:#d9b88a;--border2:#a68f6e;--text:#ffffff;--dim:#f3ebd8;--on-accent:#3a3222;--bg-rgb:85,75,56;--card-rgb:119,105,78;--accent-rgb:255,233,184;--accent-light:#ffe9b8;--active-rgb:150,131,92;--sect:#ffe9b8; }
+  body.skin-2 { --bg:#0d0b05;--card:#171106;--active:#2a2008;--accent:#e8c97a;--border:#c9a24b;--border2:#6b551f;--text:#f0d48a;--dim:#c4a96a;--on-accent:#171106;--bg-rgb:13,11,5;--card-rgb:23,17,6;--accent-rgb:232,201,122;--accent-light:#e8c97a;--active-rgb:42,32,8;--sect:#e8c97a; }
+  body.skin-4 { --bg:#1b1d22;--card:#22242a;--active:#3a2c14;--accent:#e8a33d;--border:#8a6d2f;--border2:#3d4048;--text:#f5e9d0;--dim:#b8a888;--on-accent:#1b1d22;--bg-rgb:27,29,34;--card-rgb:34,36,42;--accent-rgb:232,163,61;--accent-light:#e8a33d;--active-rgb:58,44,20;--sect:#e8a33d; }
+  body.skin-7 { --bg:#1e2025;--card:#2b2e34;--active:#3a3d44;--accent:#f2f3f5;--border:#6a6e78;--border2:#4e525c;--text:#ffffff;--dim:#c9ceda;--on-accent:#1e2025;--bg-rgb:30,32,37;--card-rgb:43,46,52;--accent-rgb:242,243,245;--accent-light:#f2f3f5;--active-rgb:58,61,68;--sect:#f2f3f5; }
+  body.skin-8 { --bg:#e2e7ea;--card:#eff2f4;--active:#ffffff;--accent:#2b343b;--border:#e8eef2;--border2:#f4f6f7;--text:#171b1f;--dim:#59636c;--on-accent:#ffffff;--bg-rgb:238,241,243;--card-rgb:255,255,255;--accent-rgb:43,52,59;--accent-light:#2b343b;--active-rgb:223,230,234;--sect:#2b343b; }
+  body.skin-9 { --bg:#d7d9d5;--card:#f0f1ee;--active:#fcfcfa;--accent:#3a3f3a;--border:#f0f1ed;--border2:#e9eae7;--text:#20231f;--dim:#62665e;--on-accent:#ffffff;--bg-rgb:233,231,223;--card-rgb:247,245,238;--accent-rgb:58,63,58;--accent-light:#3a3f3a;--active-rgb:221,216,202;--sect:#3a3f3a; }
+  body.skin-10 { --bg:#bddcec;--card:#e4f2f9;--active:#f4fbfe;--accent:#24506b;--border:#eaf7fd;--border2:#d8edf6;--text:#14242e;--dim:#4d6574;--on-accent:#ffffff;--bg-rgb:223,234,240;--card-rgb:242,248,251;--accent-rgb:36,80,107;--accent-light:#24506b;--active-rgb:200,221,232;--sect:#24506b; }
+  body.skin-11 { --bg:#91979c;--card:#c1c6c9;--active:#dadddf;--accent:#33383d;--border:#e6e9eb;--border2:#b0b5b8;--text:#1c1f22;--dim:#5b6167;--on-accent:#ffffff;--bg-rgb:212,214,216;--card-rgb:232,233,234;--accent-rgb:51,56,61;--accent-light:#33383d;--active-rgb:194,197,200;--sect:#33383d; }
+  body.skin-12 { --bg:#555a5d;--card:#878c8f;--active:#b0b5b7;--accent:#ffffff;--border:#d8dbdd;--border2:#767b7e;--text:#ffffff;--dim:#e2e3e4;--on-accent:#222426;--bg-rgb:95,98,101;--card-rgb:116,119,123;--accent-rgb:255,255,255;--accent-light:#ffffff;--active-rgb:138,141,144;--sect:#ffffff; }
+  body.skin-13 { --bg:#3f3831;--card:#70655b;--active:#9e9387;--accent:#ffffff;--border:#d2c7ba;--border2:#61574e;--text:#ffffff;--dim:#d7d8d9;--on-accent:#1d1f21;--bg-rgb:69,72,75;--card-rgb:86,89,92;--accent-rgb:255,255,255;--accent-light:#ffffff;--active-rgb:106,109,112;--sect:#ffffff; }
+  body.skin-14 { --bg:#2a2e32;--card:#54595e;--active:#84898e;--accent:#f2f3f5;--border:#ccd0d4;--border2:#45494d;--text:#ffffff;--dim:#c9ced6;--on-accent:#202329;--bg-rgb:51,54,58;--card-rgb:66,70,75;--accent-rgb:242,243,245;--accent-light:#f2f3f5;--active-rgb:85,90,96;--sect:#f2f3f5; }
+  body.skin-15 { --bg:#323d46;--card:#616f7a;--active:#97a5af;--accent:#eef0f2;--border:#d6e1e9;--border2:#505c66;--text:#ffffff;--dim:#bcc2ca;--on-accent:#171a1e;--bg-rgb:38,41,46;--card-rgb:51,55,61;--accent-rgb:238,240,242;--accent-light:#eef0f2;--active-rgb:69,75,83;--sect:#eef0f2; }
+  body.skin-16 { --bg:#16181a;--card:#393c3e;--active:#6a6e71;--accent:#ffffff;--border:#bcc1c5;--border2:#2b2e30;--text:#ffffff;--dim:#b9bfc7;--on-accent:#0c0e10;--bg-rgb:23,25,28;--card-rgb:34,37,41;--accent-rgb:255,255,255;--accent-light:#ffffff;--active-rgb:48,52,58;--sect:#ffffff; }
+  body.skin-17 { --bg:#070809;--card:#242729;--active:#50555a;--accent:#f5f6f7;--border:#9ea4aa;--border2:#181a1c;--text:#ffffff;--dim:#aeb4ba;--on-accent:#000000;--bg-rgb:5,6,7;--card-rgb:13,15,17;--accent-rgb:245,246,247;--accent-light:#f5f6f7;--active-rgb:26,29,32;--sect:#f5f6f7; }
+
+  /* bardziej szklane skorki: bazowo nizsza alfa tla (suwak ja dalej
+     obniza), jasny blysk u gory i cienka jasna obwodka; jasne
+     skorki kryja mocniej, zeby ciemny tekst byl czytelny na mapie */
+  :root { --base-a:.98; --shine:rgba(255,255,255,.07); }
+  body.skin-2, body.skin-4 { --base-a:.96; --shine:rgba(255,255,255,.10); }
+  body.skin-1 { --base-a:.82; --shine:rgba(255,255,255,.26); }
+  body.skin-7, body.skin-12, body.skin-13, body.skin-14,
+  body.skin-15, body.skin-16, body.skin-17 {
+    --base-a:.80; --shine:rgba(255,255,255,.32); }
+  body.skin-8, body.skin-9, body.skin-10, body.skin-11 {
+    --base-a:.86; --shine:rgba(255,255,255,.55); }
+  button, input, .result, .stop-row, #maneuver, #bottom, #bottom-mini,
+  #man-mini, #summary, #msg, #temp-pill, #panel-head, #route-panel,
+  .card, .stat, .hour, .day, .btn {
+    box-shadow:inset 0 2px 1px var(--shine),
+      inset 0 -18px 24px rgba(0,0,0,.22), inset 0 -1px 0 rgba(0,0,0,.35),
+      0 6px 18px rgba(0,0,0,.45); }
+  #panel-head, #maneuver, #bottom, #bottom-mini, #man-mini, #temp-pill,
+  #locate, #ruhavik, #orient, #view3d, #music-mini, #showmap,
+  #screenorient, .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group {
+    -webkit-backdrop-filter:blur(7px) saturate(1.18);
+    backdrop-filter:blur(7px) saturate(1.18); }
+  /* v1.47: panele aplikacji jak widget tej samej skorki: ten sam
+     wypukly gradient tla (jasna gora, ciemny dol), alfa i delikatna
+     ciemna krawedz zamiast bialej obwodki, jak drawable widgetu */
+  :root { --pt-rgb:55,57,50;--pt-a:1.0; --pm-rgb:26,28,21;--pm-a:1.0; --pb-rgb:19,21,15;--pb-a:1.0; --gt-rgb:76,68,52;--gt-a:1.0; --gm-rgb:48,40,23;--gm-a:1.0; --gb-rgb:36,30,16;--gb-a:1.0; --bg-rgb:27,30,22;--card-rgb:51,42,24;--base-a:1.0; --border:rgba(20,16,9,.45);--border2:rgba(10,12,8,.45); }
+  body.skin-1 { --pt-rgb:222,215,201;--pt-a:0.651; --pm-rgb:169,157,139;--pm-a:0.545; --pb-rgb:97,86,66;--pb-a:0.49; --gt-rgb:211,196,166;--gt-a:0.702; --gm-rgb:168,142,97;--gm-a:0.608; --gb-rgb:100,77,46;--gb-a:0.533; --bg-rgb:178,165,146;--card-rgb:177,149,102;--base-a:0.608; --border:rgba(55,42,25,.45);--border2:rgba(53,47,36,.45); }
+  body.skin-2 { --pt-rgb:54,49,37;--pt-a:1.0; --pm-rgb:12,10,5;--pm-a:1.0; --pb-rgb:3,3,2;--pb-a:1.0; --gt-rgb:62,55,42;--gt-a:1.0; --gm-rgb:22,16,6;--gm-a:1.0; --gb-rgb:9,7,3;--gb-a:1.0; --bg-rgb:13,11,5;--card-rgb:23,17,6;--base-a:1.0; --border:rgba(5,4,2,.45);--border2:rgba(2,2,1,.45); }
+  body.skin-4 { --pt-rgb:68,70,76;--pt-a:1.0; --pm-rgb:32,34,40;--pm-a:1.0; --pb-rgb:19,21,24;--pb-a:1.0; --gt-rgb:91,77,54;--gt-a:1.0; --gm-rgb:55,42,19;--gm-a:1.0; --gb-rgb:32,24,11;--gb-a:1.0; --bg-rgb:34,36,42;--card-rgb:58,44,20;--base-a:1.0; --border:rgba(18,13,6,.45);--border2:rgba(10,12,13,.45); }
+  body.skin-7 { --pt-rgb:134,135,140;--pt-a:0.902; --pm-rgb:61,64,68;--pm-a:0.839; --pb-rgb:21,23,26;--pb-a:0.82; --gt-rgb:143,146,152;--gt-a:0.902; --gm-rgb:74,76,83;--gm-a:0.839; --gb-rgb:31,33,38;--gb-a:0.82; --bg-rgb:64,67,72;--card-rgb:78,80,87;--base-a:0.839; --border:rgba(17,18,21,.45);--border2:rgba(12,13,14,.45); }
+  body.skin-8 { --pt-rgb:255,255,255;--pt-a:0.9; --pm-rgb:232,234,235;--pm-a:0.86; --pb-rgb:159,162,164;--pb-a:0.84; --gt-rgb:255,255,255;--gt-a:0.92; --gm-rgb:227,230,232;--gm-a:0.88; --gb-rgb:160,163,165;--gb-a:0.86; --bg-rgb:244,246,247;--card-rgb:239,242,244;--base-a:0.88; --border:rgba(88,90,91,.45);--border2:rgba(87,89,90,.45); }
+  body.skin-9 { --pt-rgb:248,248,247;--pt-a:0.9; --pm-rgb:221,222,219;--pm-a:0.86; --pb-rgb:150,152,149;--pb-a:0.84; --gt-rgb:253,253,251;--gt-a:0.92; --gm-rgb:228,229,226;--gm-a:0.88; --gb-rgb:156,159,155;--gb-a:0.86; --bg-rgb:233,234,231;--card-rgb:240,241,238;--base-a:0.88; --border:rgba(86,87,85,.45);--border2:rgba(82,84,82,.45); }
+  body.skin-10 { --pt-rgb:240,248,253;--pt-a:0.9; --pm-rgb:205,225,234;--pm-a:0.86; --pb-rgb:133,154,165;--pb-a:0.84; --gt-rgb:245,252,254;--gt-a:0.92; --gm-rgb:217,230,237;--gm-a:0.88; --gb-rgb:141,159,169;--gb-a:0.86; --bg-rgb:216,237,246;--card-rgb:228,242,249;--base-a:0.88; --border:rgba(78,87,93,.45);--border2:rgba(73,85,91,.45); }
+  body.skin-11 { --pt-rgb:209,213,216;--pt-a:0.9; --pm-rgb:167,172,175;--pm-a:0.86; --pb-rgb:102,106,109;--pb-a:0.84; --gt-rgb:222,225,226;--gt-a:0.92; --gm-rgb:183,188,191;--gm-a:0.88; --gb-rgb:115,119,121;--gb-a:0.86; --bg-rgb:176,181,184;--card-rgb:193,198,201;--base-a:0.88; --border:rgba(63,65,67,.45);--border2:rgba(56,58,60,.45); }
+  body.skin-12 { --pt-rgb:169,174,175;--pt-a:0.9; --pm-rgb:112,117,120;--pm-a:0.86; --pb-rgb:60,63,65;--pb-a:0.84; --gt-rgb:186,190,191;--gt-a:0.92; --gm-rgb:128,133,136;--gm-a:0.88; --gb-rgb:69,73,75;--gb-a:0.86; --bg-rgb:118,123,126;--card-rgb:135,140,143;--base-a:0.88; --border:rgba(38,40,41,.45);--border2:rgba(33,35,36,.45); }
+  body.skin-13 { --pt-rgb:154,144,134;--pt-a:0.9; --pm-rgb:92,83,74;--pm-a:0.86; --pb-rgb:44,39,34;--pb-a:0.84; --gt-rgb:169,160,149;--gt-a:0.92; --gm-rgb:106,96,86;--gm-a:0.88; --gb-rgb:51,45,40;--gb-a:0.86; --bg-rgb:97,87,78;--card-rgb:112,101,91;--base-a:0.88; --border:rgba(28,25,22,.45);--border2:rgba(24,21,19,.45); }
+  body.skin-14 { --pt-rgb:130,133,136;--pt-a:0.9; --pm-rgb:66,69,73;--pm-a:0.86; --pb-rgb:30,32,35;--pb-a:0.84; --gt-rgb:147,152,156;--gt-a:0.92; --gm-rgb:80,85,89;--gm-a:0.88; --gb-rgb:36,39,42;--gb-a:0.86; --bg-rgb:69,73,77;--card-rgb:84,89,94;--base-a:0.88; --border:rgba(20,21,23,.45);--border2:rgba(16,18,19,.45); }
+  body.skin-15 { --pt-rgb:143,154,163;--pt-a:0.9; --pm-rgb:76,87,97;--pm-a:0.86; --pb-rgb:35,42,49;--pb-a:0.84; --gt-rgb:164,176,185;--gt-a:0.92; --gm-rgb:92,105,116;--gm-a:0.88; --gb-rgb:42,51,58;--gb-a:0.86; --bg-rgb:80,92,102;--card-rgb:97,111,122;--base-a:0.88; --border:rgba(23,28,32,.45);--border2:rgba(19,23,27,.45); }
+  body.skin-16 { --pt-rgb:108,111,113;--pt-a:0.9; --pm-rgb:41,44,46;--pm-a:0.86; --pb-rgb:15,16,19;--pb-a:0.84; --gt-rgb:124,127,130;--gt-a:0.92; --gm-rgb:54,57,59;--gm-a:0.88; --gb-rgb:22,23,24;--gb-a:0.86; --bg-rgb:43,46,48;--card-rgb:57,60,62;--base-a:0.88; --border:rgba(12,13,13,.45);--border2:rgba(8,9,10,.45); }
+  body.skin-17 { --pt-rgb:87,90,93;--pt-a:0.9; --pm-rgb:23,25,27;--pm-a:0.86; --pb-rgb:5,5,6;--pb-a:0.84; --gt-rgb:101,105,110;--gt-a:0.92; --gm-rgb:34,37,39;--gm-a:0.88; --gb-rgb:9,10,11;--gb-a:0.86; --bg-rgb:24,26,28;--card-rgb:36,39,41;--base-a:0.88; --border:rgba(5,6,6,.45);--border2:rgba(3,3,3,.45); }
+  /* v1.46 polysk: jasna smuga u gory szklanych skorek 8-17 */
+  body.skin-8, body.skin-9, body.skin-10, body.skin-11 { --shine:rgba(255,255,255,.85); }
+  body.skin-12, body.skin-13, body.skin-14, body.skin-15,
+  body.skin-16, body.skin-17 { --shine:rgba(255,255,255,.60); }
+  button:not(.on):not(#go):not(#start):not(#tap-yes):not(.amber),
+  input, .result, .stop-row, .card, .stat, .hour, .day, .btn:not(.amber) {
+    background-color:transparent;
+    background-image:linear-gradient(180deg,
+      rgba(var(--gt-rgb),calc(var(--gt-a) * var(--alpha))),
+      rgba(var(--gm-rgb),calc(var(--gm-a) * var(--alpha))) 55%,
+      rgba(var(--gb-rgb),calc(var(--gb-a) * var(--alpha)))); }
+  #route-panel, #maneuver, #bottom, #bottom-mini, #man-mini,
+  #summary, #msg {
+    background-color:transparent;
+    background-image:linear-gradient(180deg,
+      rgba(var(--pt-rgb),calc(var(--pt-a) * var(--alpha))),
+      rgba(var(--pm-rgb),calc(var(--pm-a) * var(--alpha))) 55%,
+      rgba(var(--pb-rgb),calc(var(--pb-a) * var(--alpha)))); }
+  #temp-pill, #locate, #ruhavik, #orient, #view3d, #music-mini,
+  #showmap, #screenorient,
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group {
+    background-color:transparent;
+    background-image:linear-gradient(180deg,
+      rgba(var(--gt-rgb),calc(var(--gt-a) * var(--alpha))),
+      rgba(var(--gm-rgb),calc(var(--gm-a) * var(--alpha))) 55%,
+      rgba(var(--gb-rgb),calc(var(--gb-a) * var(--alpha))));
+    border-color:var(--border); }
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button {
+    background:transparent; background-image:none; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Roboto Condensed",sans-serif;padding:14px 12px 30px}
+  h1{font-size:23px;letter-spacing:.1em;color:var(--accent)}
+  .sub{color:var(--dim);font-size:13px;margin:4px 0 12px;line-height:1.45}
+  .row{display:flex;gap:8px;flex-wrap:wrap} .row .btn{flex:1 1 auto} #searchBtn{flex:0 1 auto}
+  #q{flex:1;min-width:0;font-size:17px;padding:13px 14px;border-radius:6px;border:1px solid var(--border);background:rgba(var(--card-rgb),calc(var(--alpha) * var(--base-a)));color:var(--text);outline:none}
+  button{font-family:inherit;cursor:pointer}
+  .btn{padding:11px 10px;min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;line-height:1.25;text-align:center;border-radius:6px;border:1px solid var(--border);background:rgba(var(--card-rgb),calc(var(--alpha) * var(--base-a)));color:var(--text);font-size:14px;font-weight:bold}
+  .btn.amber{background:rgba(var(--accent-rgb),calc(var(--alpha) * (var(--base-a) + .12)));color:var(--on-accent);border-color:var(--border)}
+  .btn.back{width:100%;margin-bottom:14px;padding:13px 10px;font-size:16px;border:1px solid var(--border);color:var(--accent);background:rgba(var(--card-rgb),calc(var(--alpha) * var(--base-a)))}
+  #results{margin-top:8px}
+  .result{display:block;width:100%;overflow-wrap:break-word;text-align:left;padding:12px 14px;margin-bottom:6px;border-radius:6px;border:1px solid var(--border2);background:rgba(var(--card-rgb),calc(var(--alpha) * var(--base-a)));color:var(--text);font-size:15px;line-height:1.35}
+  #status{color:var(--dim);font-size:14px;line-height:1.5;margin:14px 2px}
+  .card{background:linear-gradient(180deg,rgba(var(--card-rgb),calc(var(--alpha) * var(--base-a))),rgba(var(--bg-rgb),calc(var(--alpha) * var(--base-a))));border:1px solid var(--border);border-radius:6px;padding:16px;margin-bottom:12px}
+  .place{font-size:14px;overflow-wrap:break-word;letter-spacing:.08em;color:var(--accent);font-weight:bold;text-transform:uppercase}
+  .temp{font-size:56px;line-height:1;font-weight:bold;margin:8px 0 2px}
+  .desc{font-size:18px;overflow-wrap:break-word;color:var(--text)}
+  .feels{color:var(--dim);font-size:14px;margin-top:4px}
+  .src{color:var(--dim);font-size:12px;margin-top:8px;line-height:1.45;overflow-wrap:break-word}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .stat{min-width:0;background:rgba(var(--card-rgb),calc(var(--alpha) * var(--base-a)));border:1px solid var(--border2);border-radius:6px;padding:11px 12px}
+  .stat .k{color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .stat .v{font-size:18px;overflow-wrap:break-word;word-break:normal;font-weight:bold;margin-top:3px}
+  h2{font-size:15px;letter-spacing:.12em;color:var(--accent);margin:20px 0 10px}
+  .hours{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .hour{flex:0 0 76px;text-align:center;background:rgba(var(--card-rgb),calc(var(--alpha) * var(--base-a)));border:1px solid var(--border2);border-radius:6px;padding:10px 4px}
+  .hour .h{color:var(--dim);font-size:12px}.hour .t{font-size:19px;font-weight:bold;margin:5px 0}.hour .p{color:#9caf5f;font-size:12px}
+  .day{display:flex;align-items:center;gap:10px;background:rgba(var(--card-rgb),calc(var(--alpha) * var(--base-a)));border:1px solid var(--border2);border-radius:6px;padding:12px 14px;margin-bottom:7px}
+  .day .name{flex:1;min-width:0;overflow-wrap:break-word}.day .name b{display:block;font-size:16px}.day .name span{color:var(--dim);font-size:12px}
+  .day .rain{color:#9caf5f;font-size:13px;white-space:nowrap}.day .mm{font-size:17px;font-weight:bold;white-space:nowrap}
+  .foot{color:var(--dim);font-size:12px;margin-top:18px;line-height:1.5}
+  .btn .tico{margin-right:6px;vertical-align:-3px}
+  .btn.amber .tico{color:var(--on-accent)}
+  h1 .tico{margin-right:8px;vertical-align:-3px}
+  .place .tico{margin-right:6px;vertical-align:-3px}
+  .stat .k .tico{margin-right:5px;vertical-align:-3px}
+  .cond{display:flex;align-items:center;gap:14px}
+  .cond .tico svg{width:58px;height:58px}
+  .hour .wic{margin:4px 0 0;line-height:0}
+  .hour .wic .tico svg{width:24px;height:24px}
+  .day .wic{line-height:0}
+  .day .wic .tico svg{width:30px;height:30px}
+  @media (orientation:landscape){body{max-width:1100px;margin:0 auto}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+  /* v1.48: wcisniety/wybrany przycisk wyraznie wklesly i mocniej
+     wyrozniony: odwrocony, ciemniejszy gradient, mocny cien
+     wewnetrzny u gory, jasna krawedz u dolu, bez cienia pod
+     przyciskiem i bez bialej obwodki; jasniejszy tekst/ikona */
+  :root { --pressed-text:#ffffff; }
+  body.skin-8, body.skin-9, body.skin-10, body.skin-11 {
+    --pressed-text:#0b0d0f; }
+  button.on, .chips button.on, #mode-row button.on,
+  #route-panel button.on, #junction-row button.on,
+  #sim-row button.on, button.alt-btn.on, #man-lanes .lane.on {
+    background-color:transparent;
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,.52), rgba(0,0,0,.30) 45%,
+        rgba(255,255,255,.10)),
+      linear-gradient(180deg,
+        rgba(var(--gb-rgb),calc(var(--gb-a) * var(--alpha))),
+        rgba(var(--gm-rgb),calc(var(--gm-a) * var(--alpha))) 55%,
+        rgba(var(--gt-rgb),calc(var(--gt-a) * var(--alpha))));
+    color:var(--pressed-text);
+    border-color:rgba(0,0,0,.55);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.80),
+      inset 0 12px 20px rgba(0,0,0,.50),
+      inset 3px 0 6px rgba(0,0,0,.38),
+      inset -3px 0 6px rgba(0,0,0,.38),
+      inset 0 -2px 2px rgba(255,255,255,.35); }
+  button.on .tico, .alt-btn.on .tico, #orient.on .tico,
+  #view3d.on, #showmap.on .tico, #screenorient.on .tico {
+    color:var(--pressed-text); }
+  #orient.on, #view3d.on, #showmap.on, #screenorient.on {
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,.52), rgba(0,0,0,.30) 45%,
+        rgba(255,255,255,.10)),
+      linear-gradient(180deg,
+        rgba(var(--gb-rgb),calc(var(--gb-a) * var(--alpha))),
+        rgba(var(--gm-rgb),calc(var(--gm-a) * var(--alpha))) 55%,
+        rgba(var(--gt-rgb),calc(var(--gt-a) * var(--alpha))));
+    color:var(--pressed-text);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.80),
+      inset 0 12px 20px rgba(0,0,0,.50),
+      inset 3px 0 6px rgba(0,0,0,.38),
+      inset -3px 0 6px rgba(0,0,0,.38),
+      inset 0 -2px 2px rgba(255,255,255,.35); }
+  /* Cel / Start / akcentowe: wklesly akcent, ciemna gora */
+  #go, #start, #tap-yes, .btn.amber, button.amber {
+    background-color:transparent;
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,.46), rgba(0,0,0,.20) 45%,
+        rgba(255,255,255,.24)),
+      linear-gradient(180deg,
+        rgba(var(--accent-rgb),calc(var(--alpha) * (var(--base-a) + .12))),
+        rgba(var(--accent-rgb),calc(var(--alpha) * (var(--base-a) + .12))));
+    border-color:rgba(0,0,0,.55);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.75),
+      inset 0 12px 20px rgba(0,0,0,.45),
+      inset 3px 0 6px rgba(0,0,0,.35),
+      inset -3px 0 6px rgba(0,0,0,.35),
+      inset 0 -2px 2px rgba(255,255,255,.40); }
+  #simulate.on {
+    background-image:linear-gradient(180deg,#7f1d1d,#991b1b 45%,#dc2626);
+    color:#fff; border-color:rgba(0,0,0,.55);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.80),
+      inset 0 12px 20px rgba(0,0,0,.50),
+      inset 0 -2px 2px rgba(255,255,255,.35); }
+  /* chwila nacisniecia kazdego przycisku: wklesly, ciemniejszy */
+  button:active, .btn:active {
+    filter:brightness(.78) contrast(1.06);
+    transform:translateY(1px);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.85),
+      inset 0 12px 20px rgba(0,0,0,.55),
+      inset 3px 0 6px rgba(0,0,0,.40),
+      inset -3px 0 6px rgba(0,0,0,.40),
+      inset 0 -2px 2px rgba(255,255,255,.35) !important; }
+
+  /* v1.49: przyciski jak przyciski, nie plaskie kafelki: wyrazna
+     grubosc (mocny cien-slab pod przyciskiem), jasna faza u gory,
+     ciemna dolna krawedz, mniejsze zaokraglenie, wieksze odstepy;
+     naciskanie: przycisk siada w dol i robi sie wklesly;
+     wybrany nadal wklesly i wyrozniony; bez bialej obwodki */
+  button, .btn, .result, .alt-btn, input, .name-input {
+    border-radius:6px;
+    box-shadow:inset 0 2px 0 var(--shine),
+      inset 0 10px 14px rgba(255,255,255,.10),
+      inset 0 -3px 0 rgba(0,0,0,.55),
+      inset 0 -14px 18px rgba(0,0,0,.30),
+      0 4px 0 rgba(0,0,0,.50),
+      0 9px 18px rgba(0,0,0,.55); }
+  #search-row { gap:10px; }
+  .chips { gap:9px; margin-top:10px; }
+  #nav-btns { gap:9px; margin-top:10px; }
+  #mode-row { gap:9px; margin-top:10px; }
+  #junction-row { margin-top:9px; }
+  #sim-row { gap:8px; }
+  #music-btns { gap:7px; }
+  #summary .row { gap:10px; }
+  #route-panel .mode-btns, #route-panel .avoid-btns { gap:9px; }
+  #route-panel .rp-row { gap:10px; }
+  .result { margin-top:9px; }
+  .alt-btn { margin-top:9px; }
+  .row { gap:10px; }
+  .grid { gap:10px; }
+  /* Cel / Start / akcentowe: wypukle jak zwykle przyciski */
+  #go, #start, #tap-yes, .btn.amber, button.amber {
+    background-image:
+      linear-gradient(180deg, rgba(255,255,255,.38),
+        rgba(255,255,255,.05) 45%, rgba(0,0,0,.28)),
+      linear-gradient(180deg,
+        rgba(var(--accent-rgb),calc(var(--alpha) * (var(--base-a) + .12))),
+        rgba(var(--accent-rgb),calc(var(--alpha) * (var(--base-a) + .12))));
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.65),
+      inset 0 -3px 0 rgba(0,0,0,.55),
+      inset 0 -14px 18px rgba(0,0,0,.30),
+      0 4px 0 rgba(0,0,0,.50),
+      0 9px 18px rgba(0,0,0,.55); }
+  /* wybrany/wcisniety: wklesly, bez slaba, lekko nizej */
+  button.on, .chips button.on, #mode-row button.on,
+  #route-panel button.on, #junction-row button.on,
+  #sim-row button.on, button.alt-btn.on, #man-lanes .lane.on,
+  #orient.on, #view3d.on, #showmap.on, #screenorient.on,
+  #simulate.on {
+    transform:translateY(2px);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.85),
+      inset 0 12px 20px rgba(0,0,0,.55),
+      inset 3px 0 6px rgba(0,0,0,.40),
+      inset -3px 0 6px rgba(0,0,0,.40),
+      inset 0 -2px 2px rgba(255,255,255,.35),
+      0 1px 0 rgba(0,0,0,.45); }
+  /* chwila nacisniecia: siada w dol, slab znika, wklesly */
+  button:active, .btn:active {
+    transform:translateY(3px);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.85),
+      inset 0 12px 20px rgba(0,0,0,.55),
+      inset 3px 0 6px rgba(0,0,0,.40),
+      inset -3px 0 6px rgba(0,0,0,.40),
+      inset 0 -2px 2px rgba(255,255,255,.35),
+      0 1px 0 rgba(0,0,0,.45) !important; }
+  /* okragle przyciski mapy i pigułka: ta sama grubosc */
+  #temp-pill, #locate, #ruhavik, #orient, #view3d, #music-mini,
+  #showmap, #screenorient, #bottom-hide, #plan-return,
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group {
+    box-shadow:inset 0 2px 0 var(--shine),
+      inset 0 -3px 0 rgba(0,0,0,.55),
+      inset 0 -12px 16px rgba(0,0,0,.30),
+      0 4px 0 rgba(0,0,0,.50),
+      0 9px 18px rgba(0,0,0,.55); }
+
+  /* v1.50: napisy i ikony przyciskow dokladnie centralnie */
+  button { display:inline-flex; align-items:center;
+    justify-content:center; text-align:center; }
+  button .tico { margin:0 5px 0 0; line-height:0;
+    display:inline-flex; align-items:center; justify-content:center; }
+  button .tico svg { display:block; }
+</style>
+</head>
+<body>
+  <button class="btn back" id="backBtn"><span data-ic="chev-left"></span>Nawigacja</button>
+  <h1><span data-ic="cloud-sun"></span>POGODA</h1>
+  <div class="sub">Pogoda dla Twojej okolicy i prognoza na 7 dni. Możesz też wyszukać inną miejscowość.</div>
+  <div class="row">
+    <input id="q" type="search" placeholder="Szukaj miejscowości…" autocomplete="off">
+    <button class="btn amber" id="searchBtn"><span data-ic="search"></span>Szukaj</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="locBtn" style="flex:1"><span data-ic="target"></span>Moja lokalizacja</button>
+    <button class="btn" id="refreshBtn"><span data-ic="refresh"></span>Odśwież</button>
+  </div>
+  <div id="results"></div>
+  <div id="status">Ustalam Twoją lokalizację…</div>
+  <div id="content"></div>
+  <div class="foot">Temperatura bieżąca: stacja IMGW (jeśli jest w pobliżu), prognoza: model ICON / Open-Meteo, korygowana o bieżący pomiar. Wyszukiwarka miejscowości: OpenStreetMap / Nominatim. Prognoza jest orientacyjna.</div>
+
+<script src="tactical-icons.js"></script>
+<script>
+document.getElementById('backBtn').addEventListener('click',function(){
+  if(window.PanelNet&&PanelNet.closeWeather)PanelNet.closeWeather();
+});
+var statusEl=document.getElementById('status'), contentEl=document.getElementById('content'),
+    qEl=document.getElementById('q'), resultsEl=document.getElementById('results');
+var currentPlace=null;
+var WSET={source:'auto'};
+function loadWeatherSettings(){
+  try{
+    if(window.PanelNet&&PanelNet.getSettings){
+      var o=JSON.parse(PanelNet.getSettings());
+      if(o&&o.weather&&o.weather.source)WSET.source=o.weather.source;
+      var sk=(o&&o.skin!=null)?(o.skin|0):0;
+      document.body.className=sk>0?('skin-'+sk):'';
+      var tr=Math.max(0,Math.min(80,(o&&o.transparency!=null)?(o.transparency|0):0));
+      document.documentElement.style.setProperty('--alpha',String(1-tr/100));
+    }
+  }catch(e){}
+}
+loadWeatherSettings();
+window.__applySettings=function(){
+  var prev=WSET.source; loadWeatherSettings();
+  if(WSET.source!==prev&&currentPlace)
+    loadWeather(currentPlace.lat,currentPlace.lon,currentPlace.name);
+};
+var STATIONS=[["Białystok",53.132,23.159],["Bielsko Biała",49.812,19.029],["Chojnice",53.695,17.561],["Częstochowa",50.812,19.113],["Elbląg",54.199,19.441],["Gdańsk",54.348,18.654],["Gorzów",52.731,15.24],["Hel",54.624,18.728],["Jelenia Góra",50.903,15.734],["Kalisz",51.747,18.08],["Kasprowy Wierch",49.232,19.982],["Katowice",50.214,19.006],["Kętrzyn",54.076,21.375],["Kielce",50.854,20.61],["Kłodzko",50.434,16.642],["Koło",52.202,18.636],["Kołobrzeg",54.176,15.576],["Koszalin",54.191,16.177],["Kozienice",51.585,21.55],["Kraków",50.047,19.997],["Krosno",49.689,21.753],["Legnica",51.205,16.175],["Lesko",49.469,22.33],["Leszno",51.844,16.58],["Lębork",54.539,17.747],["Lublin",51.251,22.57],["Łeba",54.759,17.555],["Łódź",51.769,19.457],["Mikołajki",53.798,21.577],["Mława",53.112,20.383],["Nowy Sącz",49.625,20.691],["Olsztyn",53.777,20.477],["Opole",50.667,17.924],["Ostrołęka",53.084,21.567],["Piła",53.151,16.738],["Płock",52.535,19.714],["Poznań",52.408,16.934],["Przemyśl",49.784,22.789],["Racibórz",50.092,18.22],["Resko",53.773,15.406],["Rzeszów",50.013,22.016],["Sandomierz",50.679,21.75],["Słubice",52.356,14.566],["Sulejów",51.355,19.889],["Suwałki",54.103,22.932],["Szczecin",53.43,14.593],["Szczecinek",53.708,16.694],["Śnieżka",50.736,15.74],["Świnoujście",53.827,14.336],["Tarnów",50.026,20.964],["Terespol",52.077,23.622],["Toruń",53.015,18.597],["Ustka",54.581,16.861],["Warszawa",52.232,21.007],["Wieluń",51.22,18.57],["Włodawa",51.541,23.529],["Wrocław",51.126,16.978],["Zakopane",49.276,19.969],["Zamość",50.721,23.26],["Zielona Góra",51.928,15.549],["Siedlce",52.167,22.283]];
+var cbSeq=0,cbs={};
+window.__netCb=function(id,ok,body,status,retry){var cb=cbs[id];delete cbs[id];if(cb)cb(ok?body:null,status||0);};
+function getJSON(url,done){
+  if(window.PanelNet&&PanelNet.fetch){
+    var id=++cbSeq;cbs[id]=function(body,status){
+      if(!body)return done(null,status);
+      try{done(JSON.parse(body),status);}catch(e){done(null,status);}
+    };
+    PanelNet.fetch(url,id);
+  }else{
+    fetch(url).then(function(r){if(!r.ok)return done(null,r.status);return r.json().then(function(d){done(d,r.status);});})
+      .catch(function(){done(null,0);});
+  }
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function num(v,d){return v==null||isNaN(v)?'—':Number(v).toFixed(d==null?0:d).replace('.',',');}
+var CODES={0:'Bezchmurnie',1:'Przeważnie bezchmurnie',2:'Częściowe zachmurzenie',3:'Pochmurno',45:'Mgła',48:'Mgła osadzająca szron',51:'Mżawka',53:'Mżawka',55:'Silna mżawka',56:'Marznąca mżawka',57:'Marznąca mżawka',61:'Słaby deszcz',63:'Deszcz',65:'Silny deszcz',66:'Marznący deszcz',67:'Marznący deszcz',71:'Słaby śnieg',73:'Śnieg',75:'Silny śnieg',77:'Krupa śnieżna',80:'Przelotny deszcz',81:'Przelotny deszcz',82:'Silny przelotny deszcz',85:'Przelotny śnieg',86:'Silny przelotny śnieg',95:'Burza',96:'Burza z gradem',99:'Burza z gradem'};
+function wdesc(c){return CODES[c]||'Pogoda zmienna';}
+function wicon(c,isDay){
+  if(c===0)return isDay===0?'moon':'sun';
+  if(c===1||c===2)return isDay===0?'cloud':'cloud-sun';
+  if(c===3)return 'cloud';
+  if(c===45||c===48)return 'fog';
+  if(c>=71&&c<=77||c===85||c===86)return 'snow';
+  if(c>=95)return 'storm';
+  if(c>=51)return 'rain';
+  return 'cloud';
+}
+function windDir(deg){
+  if(deg==null||isNaN(deg))return '';
+  var dirs=['północny','północno-wschodni','wschodni','południowo-wschodni','południowy','południowo-zachodni','zachodni','północno-zachodni'];
+  return dirs[Math.round(((deg%360)+360)%360/45)%8];
+}
+function distKm(lat1,lon1,lat2,lon2){
+  var R=6371,dLa=(lat2-lat1)*Math.PI/180,dLo=(lon2-lon1)*Math.PI/180;
+  var a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+function nearestObs(lat,lon,rows){
+  if(!rows||!rows.length)return null;
+  var byName={};
+  rows.forEach(function(r){byName[r.stacja]=r;});
+  var best=null,near=[];
+  STATIONS.forEach(function(st){
+    var r=byName[st[0]]; if(!r||r.temperatura==null)return;
+    var dist=distKm(lat,lon,st[1],st[2]);
+    if(dist>150)return;
+    var parts=String(r.data_pomiaru||'').split('-');
+    if(parts.length!==3)return;
+    // godzina_pomiaru w API IMGW jest w UTC
+    var when=Date.UTC(+parts[0],+parts[1]-1,+parts[2],+r.godzina_pomiaru||0);
+    var ageH=(Date.now()-when)/3600000;
+    if(ageH<-1||ageH>3)return;
+    var o={name:st[0],dist:dist,temp:parseFloat(r.temperatura),when:when,
+      windKmh:r.predkosc_wiatru==null?null:parseFloat(r.predkosc_wiatru)*3.6,
+      windDir:r.kierunek_wiatru==null?null:parseFloat(r.kierunek_wiatru),
+      humidity:r.wilgotnosc_wzgledna==null?null:parseFloat(r.wilgotnosc_wzgledna),
+      pressure:r.cisnienie==null?null:parseFloat(r.cisnienie)};
+    near.push(o);
+    if(dist<=50&&(!best||dist<best.dist))best=o;
+  });
+  if(!best)return null;
+  // mediana sasiadow (do 150 km, bez najblizszej stacji) do kontroli wiarygodnosci
+  var others=near.filter(function(o){return o.name!==best.name;})
+    .map(function(o){return o.temp;}).sort(function(a,b){return a-b;});
+  best.neighborMedian=others.length?others[Math.floor(others.length/2)]:null;
+  best.neighborCount=others.length;
+  return best;
+}
+function loadWeather(lat,lon,name){
+  currentPlace={lat:lat,lon:lon,name:name};
+  statusEl.textContent='Pobieram pogodę: '+name+'…';
+  var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)
+    +'&longitude='+encodeURIComponent(lon)
+    +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m'
+    +'&hourly=temperature_2m,precipitation_probability,precipitation,weather_code'
+    +'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset'
+    +'&models=icon_seamless&timezone=auto&forecast_days=7&wind_speed_unit=kmh'
+    +'&_='+Date.now();
+  var forecast=null,obsRows=null,pending=2,failed=false;
+  function done(){
+    if(--pending>0)return;
+    if(!forecast||!forecast.current){
+      statusEl.textContent='Nie udało się pobrać pogody. Sprawdź internet i spróbuj ponownie przyciskiem Odśwież.';
+      return;
+    }
+    statusEl.textContent='';
+    render(forecast,name,nearestObs(lat,lon,obsRows),Date.now());
+  }
+  getJSON(url,function(d){forecast=d;done();});
+  getJSON('https://danepubliczne.imgw.pl/api/data/synop?_='+Date.now(),function(d){obsRows=d;done();});
+}
+function stat(icon,k,v){return '<div class="stat"><div class="k">'+tic(icon)+k+'</div><div class="v">'+v+'</div></div>';}
+function render(d,name,obs,fetchedAt){
+  var c=d.current, html='';
+  // Kontrola wiarygodnosci stacji: pomiar odrzucamy tylko, gdy rozjezdza sie
+  // o ponad 4 st. C ZAROWNO z modelem, JAK I z mediana sasiednich stacji
+  // (sam halny potrafi dac stacji +3-4 st. C wzgledem sasiadow i to jest prawda).
+  var obsTrusted=!!obs;
+  if(obs&&obs.neighborMedian!=null
+      &&Math.abs(obs.temp-c.temperature_2m)>4
+      &&Math.abs(obs.temp-obs.neighborMedian)>4){
+    obsTrusted=false;
+  }
+  // zrodlo z ustawien: icon = tylko model (bez stacji i korekty),
+  // imgw = tylko stacja (bez stacji brak biezacej temperatury)
+  if(WSET.source==='icon')obsTrusted=false;
+  else if(WSET.source==='imgw')obsTrusted=!!obs;
+  // korekta biasu: roznica pomiar IMGW - model ICON dla godziny pomiaru,
+  // pelna teraz, liniowo do zera po 12 h; dotyczy TYLKO prognozy,
+  // biezaca temperatura to surowy pomiar stacji
+  var bias=0;
+  if(obsTrusted&&d.hourly&&d.hourly.time){
+    var bestI=-1,bestDiff=1e18;
+    for(var i=0;i<d.hourly.time.length;i++){
+      var diff=Math.abs(new Date(d.hourly.time[i]).getTime()-obs.when);
+      if(diff<bestDiff){bestDiff=diff;bestI=i;}
+    }
+    if(bestI>=0&&d.hourly.temperature_2m[bestI]!=null){
+      bias=obs.temp-d.hourly.temperature_2m[bestI];
+      if(bias>5)bias=5; if(bias<-5)bias=-5;
+    }
+  }
+  var nowMs=Date.now();
+  function corrTemp(v,whenMs){
+    if(v==null||!bias)return v;
+    var aheadH=Math.max(0,(whenMs-nowMs)/3600000);
+    var f=Math.max(0,1-aheadH/12);
+    return v+bias*f;
+  }
+  var curTemp=obsTrusted?obs.temp:(WSET.source==='imgw'?null:c.temperature_2m);
+  var ft=new Date(fetchedAt||Date.now());
+  var fh=('0'+ft.getHours()).slice(-2)+':'+('0'+ft.getMinutes()).slice(-2);
+  var srcLine;
+  if(obs){
+    var ot=new Date(obs.when);
+    var oh=('0'+ot.getHours()).slice(-2)+':00';
+    var nextH=('0'+((ot.getHours()+1)%24)).slice(-2)+':00';
+    if(obsTrusted){
+      srcLine='Pomiar: stacja IMGW '+obs.name+' '+num(obs.temp,1)+'°C o '+oh
+        +' ('+num(obs.dist)+' km stąd). Model ICON: '+num(c.temperature_2m,1)+'°C.'
+        +' Pomiar co godzinę, następny ok. '+nextH+'. Pobrano '+fh+'.';
+      // halny: ciepla stacja, silny wiatr z poludnia/poludniowego wschodu, suche powietrze
+      if(obs.neighborMedian!=null&&obs.temp-obs.neighborMedian>=2.5
+          &&obs.windKmh!=null&&obs.windKmh>=18
+          &&obs.windDir!=null&&obs.windDir>=120&&obs.windDir<=210
+          &&obs.humidity!=null&&obs.humidity<55){
+        srcLine+=' Przy stacji wieje halny, dlatego jest cieplej niż w okolicy.';
+      }
+    }else if(WSET.source==='icon'){
+      srcLine='Model ICON (Open-Meteo): '+num(c.temperature_2m,1)
+        +'°C. Źródło ustawiono na „Tylko model ICON”. Pobrano '+fh+'.';
+    }else{
+      srcLine='Pomiar stacji IMGW '+obs.name+' ('+num(obs.temp,1)+'°C o '+oh
+        +') mocno różni się od modelu i sąsiednich stacji, więc pokazuję model ICON: '
+        +num(c.temperature_2m,1)+'°C. Pobrano '+fh+'.';
+    }
+  }else if(WSET.source==='imgw'){
+    srcLine='Brak stacji IMGW w pobliżu, a źródło temperatury ustawiono na „Tylko stacja IMGW”. Model ICON: '
+      +num(c.temperature_2m,1)+'°C. Pobrano '+fh+'.';
+  }else{
+    srcLine='Model ICON (Open-Meteo): '+num(c.temperature_2m,1)+'°C. '
+      +(WSET.source==='icon'?'Źródło ustawiono na „Tylko model ICON”.':'Brak stacji IMGW w pobliżu.')
+      +' Pobrano '+fh+'.';
+  }
+  // wiatr/wilgotnosc/cisnienie ze stacji, gdy pomiar jest wiarygodny
+  var windKmh=obsTrusted&&obs.windKmh!=null?obs.windKmh:c.wind_speed_10m;
+  var windDeg=obsTrusted&&obs.windDir!=null?obs.windDir:c.wind_direction_10m;
+  var hum=obsTrusted&&obs.humidity!=null?obs.humidity:c.relative_humidity_2m;
+  var pres=obsTrusted&&obs.pressure!=null?obs.pressure:c.pressure_msl;
+  html+='<div class="card"><div class="place">'+tic('pin')+esc(name)+'</div>'
+    +'<div class="cond">'+tic(wicon(c.weather_code,c.is_day))
+    +'<div><div class="temp">'+num(curTemp,obsTrusted?1:0)+'°C</div>'
+    +'<div class="desc">'+esc(wdesc(c.weather_code))+'</div>'
+    +'<div class="feels">'+tic('thermometer')+' Odczuwalna '+num(c.apparent_temperature+bias)+'°C</div><div class="src">'+esc(srcLine)+'</div></div></div>'
+    +'<div class="grid">'
+    +stat('wind','Wiatr',num(windKmh)+' km/h')
+    +stat('compass','Kierunek',esc(windDir(windDeg))+' '+num(windDeg)+'°')
+    +stat('wind','Porywy',num(c.wind_gusts_10m)+' km/h')
+    +stat('droplet','Wilgotność',num(hum)+'%')
+    +stat('gauge','Ciśnienie',num(pres)+' hPa')
+    +stat('cloud','Zachmurzenie',num(c.cloud_cover)+'%')
+    +stat('rain','Opady teraz',num(c.precipitation,1)+' mm')
+    +stat(c.is_day?'sun':'moon','Pora',c.is_day?'Dzień':'Noc')
+    +'</div></div>';
+  if(d.hourly&&d.hourly.time){
+    var now=Date.now(), start=0;
+    for(var i=0;i<d.hourly.time.length;i++){if(new Date(d.hourly.time[i]).getTime()>=now-3600000){start=i;break;}}
+    html+='<h2>NAJBLIŻSZE GODZINY</h2><div class="hours">';
+    for(var j=start;j<Math.min(start+24,d.hourly.time.length);j++){
+      var t=new Date(d.hourly.time[j]);
+      var hh=('0'+t.getHours()).slice(-2)+':00';
+      var prob=d.hourly.precipitation_probability?d.hourly.precipitation_probability[j]:null;
+      html+='<div class="hour"><div class="h">'+hh+'</div><div class="wic">'+tic(wicon(d.hourly.weather_code?d.hourly.weather_code[j]:3,1))+'</div><div class="t">'+num(corrTemp(d.hourly.temperature_2m[j],t.getTime()))+'°</div>'
+        +'<div class="p">'+(prob==null?'':num(prob)+'% opadów')+'</div></div>';
+    }
+    html+='</div>';
+  }
+  if(d.daily&&d.daily.time){
+    var days=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
+    html+='<h2>PROGNOZA NA 7 DNI</h2>';
+    for(var k=0;k<d.daily.time.length;k++){
+      var dt=new Date(d.daily.time[k]+'T12:00:00');
+      var label=k===0?'Dziś':(k===1?'Jutro':days[dt.getDay()]);
+      var date=('0'+dt.getDate()).slice(-2)+'.'+('0'+(dt.getMonth()+1)).slice(-2);
+      var rain=d.daily.precipitation_sum?d.daily.precipitation_sum[k]:null;
+      var rprob=d.daily.precipitation_probability_max?d.daily.precipitation_probability_max[k]:null;
+      html+='<div class="day"><div class="wic">'+tic(wicon(d.daily.weather_code[k],1))+'</div><div class="name"><b>'+label+' '+date+'</b><span>'+esc(wdesc(d.daily.weather_code[k]))+'</span></div>'
+        +'<div class="rain">'+(rprob==null?'':num(rprob)+'%')+(rain==null?'':'<br>'+num(rain,1)+' mm')+'</div>'
+        +'<div class="mm">'+num(d.daily.temperature_2m_min[k]+(k===0?bias*0.5:0))+'° / '+num(d.daily.temperature_2m_max[k]+(k===0?bias*0.5:0))+'°</div></div>';
+    }
+  }
+  contentEl.innerHTML=html;
+}
+function myLocation(){
+  resultsEl.innerHTML='';
+  statusEl.textContent='Ustalam Twoją lokalizację…';
+  if(window.PanelNet&&PanelNet.getLocation){
+    try{
+      var loc=JSON.parse(PanelNet.getLocation());
+      if(loc&&loc.lat!=null&&loc.lon!=null){
+        loadWeather(loc.lat,loc.lon,loc.place||'Twoja lokalizacja');
+        return;
+      }
+    }catch(e){}
+  }
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      loadWeather(pos.coords.latitude,pos.coords.longitude,'Twoja lokalizacja');
+    },function(){
+      statusEl.textContent='Nie udało się ustalić lokalizacji. Włącz lokalizację w telefonie i zgodę dla programu albo wyszukaj miejscowość powyżej.';
+    },{timeout:12000,maximumAge:300000});
+  }else{
+    statusEl.textContent='Brak dostępu do lokalizacji. Wyszukaj miejscowość powyżej.';
+  }
+}
+function search(){
+  var q=qEl.value.trim();
+  if(!q)return;
+  statusEl.textContent='Szukam: '+q+'…';
+  resultsEl.innerHTML='';
+  var url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&addressdetails=1&accept-language=pl&countrycodes=pl&q='+encodeURIComponent(q);
+  getJSON(url,function(d){
+    if(!d||!d.length){
+      statusEl.textContent='Nie znaleziono takiej miejscowości. Sprawdź pisownię albo spróbuj bez polskich znaków.';
+      return;
+    }
+    statusEl.textContent='Wybierz miejscowość:';
+    d.forEach(function(r){
+      var b=document.createElement('button');
+      b.className='result';
+      b.textContent=r.display_name;
+      b.onclick=function(){
+        resultsEl.innerHTML='';
+        var a=r.address||{};
+        var name=a.city||a.town||a.village||a.municipality||r.name||q;
+        loadWeather(parseFloat(r.lat),parseFloat(r.lon),name);
+      };
+      resultsEl.appendChild(b);
+    });
+  });
+}
+document.getElementById('locBtn').onclick=myLocation;
+document.getElementById('searchBtn').onclick=search;
+document.getElementById('refreshBtn').onclick=function(){
+  if(currentPlace)loadWeather(currentPlace.lat,currentPlace.lon,currentPlace.name);
+  else myLocation();
+};
+qEl.addEventListener('keydown',function(e){if(e.key==='Enter')search();});
+myLocation();
+</script>
+</body>
+</html>
